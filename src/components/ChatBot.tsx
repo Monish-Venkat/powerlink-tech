@@ -211,21 +211,21 @@ const ChatBot = () => {
       {/* Enhanced Floating Chat Button */}
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 w-16 h-16 rounded-2xl clean-gradient shadow-2xl active:scale-[0.97] transition-all duration-300 z-50 hover:scale-105 group"
+        className="fixed bottom-6 right-6 w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-blue to-accent-cyan shadow-[0_18px_40px_-16px_hsl(var(--accent-cyan)/0.9)] active:scale-[0.97] transition-transform duration-300 z-50 hover:scale-105 group"
         aria-label="Open ChatBot"
       >
         <div className="relative p-1">
           <MessageCircle className="w-8 h-8 text-primary-light group-hover:scale-110 transition-transform duration-300" />
-          <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-white shadow-lg" />
+          <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-primary-black shadow-lg" />
         </div>
       </Button>
 
       {/* Enhanced Chat Window */}
       {isOpen && (
-        <div className="chatbot-container fixed bottom-6 right-6 w-[400px] max-w-[calc(100vw-3rem)] h-[600px] max-h-[calc(100vh-6rem)] z-50 flex flex-col bg-white shadow-2xl rounded-3xl overflow-hidden professional-shadow animate-slide-up">
+        <div className="chatbot-container fixed bottom-6 right-6 w-[400px] max-w-[calc(100vw-3rem)] h-[600px] max-h-[calc(100vh-6rem)] z-50 flex flex-col bg-white rounded-3xl overflow-hidden shadow-[0_30px_70px_-30px_hsl(200_70%_3%/0.95)] ring-1 ring-primary-dark/10 animate-slide-up">
           
           {/* Header */}
-          <div className="executive-gradient text-primary-light px-4 py-3 flex items-center justify-between gap-3">
+          <div className="bg-primary-dark text-primary-light px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 bg-white/20 backdrop-blur-xl rounded-xl flex items-center justify-center flex-shrink-0">
                 <Bot className="w-5 h-5" />
@@ -271,7 +271,7 @@ const ChatBot = () => {
                 <div className={`max-w-[85%] px-4 py-3 shadow-sm ${
                   message.isBot
                     ? 'bg-white border border-accent-blue/15 text-primary-dark rounded-2xl rounded-bl-md'
-                    : 'executive-gradient text-primary-light rounded-2xl rounded-br-md'
+                    : 'bg-primary-dark text-primary-light rounded-2xl rounded-br-md'
                 }`}>
                   {message.type === 'quick-reply' ? (
                     <div>
@@ -364,7 +364,7 @@ const ChatBot = () => {
                 aria-label="Send message"
                 className={`w-11 h-11 p-0 rounded-xl flex-shrink-0 transition-all duration-300 ${
                   inputMessage.trim()
-                    ? 'clean-gradient text-primary-light shadow-md'
+                    ? 'bg-gradient-to-br from-accent-blue to-accent-cyan text-primary-light shadow-md'
                     : 'bg-primary-dark/10 text-primary-dark/30 cursor-not-allowed'
                 }`}
               >

@@ -110,40 +110,40 @@ across the codebase; their underlying VALUES are now teal/copper.
 */
 @layer base {
   :root {
-    --background: 175 22% 97%;
-    --foreground: 200 45% 11%;
+    --background: 210 45% 97%;
+    --foreground: 216 62% 12%;
 
-    --card: 175 22% 97%;
-    --card-foreground: 200 45% 11%;
+    --card: 210 45% 97%;
+    --card-foreground: 216 62% 12%;
 
-    --primary: 200 65% 10%;
-    --primary-foreground: 175 22% 97%;
+    --primary: 216 75% 12%;
+    --primary-foreground: 210 45% 97%;
 
-    --secondary: 174 72% 40%;
-    --secondary-foreground: 175 22% 97%;
+    --secondary: 211 64% 38%;
+    --secondary-foreground: 210 45% 97%;
 
-    --muted: 190 20% 94%;
-    --muted-foreground: 197 15% 38%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 22% 38%;
 
-    --accent: 174 72% 40%;
-    --accent-foreground: 175 22% 97%;
+    --accent: 211 64% 38%;
+    --accent-foreground: 210 45% 97%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 175 22% 97%;
 
-    --border: 190 20% 87%;
-    --input: 190 20% 87%;
-    --ring: 174 72% 38%;
+    --border: 211 28% 87%;
+    --input: 211 28% 87%;
+    --ring: 211 64% 38%;
 
     --radius: 1rem;
 
     /* Section-specific HSL values */
-    --primary-dark: 200 65% 10%;
-    --primary-light: 175 22% 97%;
-    --accent-blue: 174 72% 38%;
-    --accent-cyan: 186 78% 46%;
-    --accent-amber: 22 78% 48%;
-    --primary-black: 200 62% 7%;
+    --primary-dark: 216 75% 12%;
+    --primary-light: 210 45% 97%;
+    --accent-blue: 211 64% 38%;
+    --accent-cyan: 208 82% 72%;
+    --accent-amber: 213 58% 60%;
+    --primary-black: 218 74% 7%;
   }
 
   .dark {
@@ -192,191 +192,132 @@ across the codebase; their underlying VALUES are now teal/copper.
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply font-sans;
+    /* The ground starts at the body so there is never a white flash behind a
+       rubber-band scroll or before the app mounts. */
+    background-color: hsl(218 74% 6%);
+    color: hsl(var(--primary-light));
     position: relative;
     overflow-x: hidden;
   }
 
-  /* Organic flowing background */
-  body::before {
-    content: '';
-    position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background:
-      radial-gradient(circle at 20% 30%, hsl(var(--accent-blue) / 0.06) 0%, transparent 40%),
-      radial-gradient(circle at 80% 70%, hsl(var(--accent-amber) / 0.04) 0%, transparent 40%);
-    animation: organic-flow 25s ease-in-out infinite;
-    z-index: -1;
-    pointer-events: none;
+  /* Selection picks up the brand instead of the browser default blue. */
+  ::selection {
+    background: hsl(var(--accent-cyan) / 0.3);
+    color: hsl(var(--primary-light));
   }
 
-  @keyframes organic-flow {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3%, -3%) rotate(1deg); }
-    66% { transform: translate(-3%, 3%) rotate(-1deg); }
+  /* A dark page deserves a dark scrollbar. */
+  html {
+    scrollbar-color: hsl(var(--accent-cyan) / 0.35) hsl(218 74% 6%);
+  }
+
+  /*
+  ============================================================================
+  THE GROUND — "control room"
+  The site is dark-first now. A power-and-security dealer is judged at night,
+  in a plant room, on a phone in a corridor: the dark ground is the use scene,
+  not a style choice. It also lets the one thing that matters — lit product,
+  lit photography, lit copper — actually glow instead of sitting on paper.
+
+  Two layers make the ground, and neither animates:
+    1. a deep teal-black vertical wash (`.page-field`)
+    2. a fine engineered grid that falls off toward the edges, so the centre of
+       the page is where the light is (`.page-field::before`)
+
+  Sections are NOT flat bands on this. Each one is either painted straight onto
+  the ground (dark chapters) or cut into it as a light panel (`.panel-light`),
+  which is what gives the scroll its rhythm and keeps every section a distinct
+  place while the ground under them never breaks.
+  ============================================================================
+  */
+  .page-field {
+    position: relative;
+    background:
+      linear-gradient(
+        180deg,
+        hsl(218 74% 7%) 0%,
+        hsl(216 70% 10%) 22%,
+        hsl(213 65% 13%) 48%,
+        hsl(216 70% 10%) 74%,
+        hsl(218 74% 6%) 100%
+      );
+    color: hsl(var(--primary-light));
+  }
+
+  .page-field::before {
+    content: '';
+    /* Fixed, not absolute: the page is ~20,000px tall, and a masked repeating
+       layer at that size is a compositing cost the browser can genuinely fail
+       to paint. Viewport-sized also reads better — the grid stays put like a
+       lens the content travels behind. */
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--accent-cyan) / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--accent-cyan) / 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(115% 80% at 50% 12%, black 0%, transparent 82%);
+    -webkit-mask-image: radial-gradient(115% 80% at 50% 12%, black 0%, transparent 82%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /*
+  A light panel cut into the dark ground. This is the site's one structural
+  device for "a different kind of chapter" — a bright, physical slab that sits
+  on top of the ground with real elevation, rather than a full-bleed band
+  butting against the section above it.
+  */
+  .panel-light {
+    background: linear-gradient(168deg, hsl(0 0% 100%) 0%, hsl(210 45% 97%) 55%, hsl(212 40% 94%) 100%);
+    box-shadow:
+      0 2px 0 hsl(0 0% 100% / 0.6) inset,
+      0 40px 80px -40px hsl(200 70% 3% / 0.9),
+      0 0 0 1px hsl(var(--accent-cyan) / 0.12);
+    color: hsl(var(--primary-dark));
+  }
+
+  /* Hairline that reads as a live bus-bar rather than a border. */
+  .rule-live {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--accent-cyan) / 0.55) 18%,
+      hsl(var(--accent-amber) / 0.5) 50%,
+      hsl(var(--accent-cyan) / 0.55) 82%,
+      transparent 100%
+    );
+  }
+
+  /* Marquee — the brand wall. Meaning: a wall of names that keeps going. */
+  @keyframes marquee-x {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .marquee-track {
+    animation: marquee-x 38s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+
+  .marquee-host:hover .marquee-track {
+    animation-play-state: paused;
   }
 }
 
 /* Controlled utility classes & keyframes */
 @layer utilities {
-  .bg-primary-dark { background-color: hsl(var(--primary-dark)); }
-  .bg-primary-light { background-color: hsl(var(--primary-light)); }
-  .bg-accent-blue { background-color: hsl(var(--accent-blue)); }
-  .bg-accent-amber { background-color: hsl(var(--accent-amber)); }
-  .text-primary-dark { color: hsl(var(--primary-dark)); }
-  .text-primary-light { color: hsl(var(--primary-light)); }
-  .text-accent-blue { color: hsl(var(--accent-blue)); }
-  .text-accent-amber { color: hsl(var(--accent-amber)); }
-  .text-primary-black { color: hsl(var(--primary-black)); }
-  .border-accent-blue { border-color: hsl(var(--accent-blue)); }
-
-  /* Deep teal section (dark feature/contact/CTA sections) */
-  .bg-solar-section {
-    background: linear-gradient(160deg, hsl(200 65% 8%) 0%, hsl(198 55% 13%) 55%, hsl(196 48% 18%) 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .bg-solar-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background:
-      radial-gradient(circle at 85% 15%, hsl(var(--accent-blue) / 0.14) 0%, transparent 50%),
-      radial-gradient(circle at 10% 90%, hsl(var(--accent-amber) / 0.08) 0%, transparent 45%);
-    pointer-events: none;
-  }
-
-  /*
-  =============================================================================
-  GRADIENT TEXT SYSTEM
-  =============================================================================
-  */
-
-  .gradient-text {
-    background: linear-gradient(135deg,
-      hsl(174 72% 45%) 0%,
-      hsl(var(--accent-cyan)) 100%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Warm variant — copper, for energy & solar highlights */
-  .gradient-text-warm {
-    background: linear-gradient(135deg,
-      hsl(32 85% 55%) 0%,
-      hsl(16 80% 48%) 100%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-hero {
-    background: linear-gradient(90deg,
-      hsl(174 72% 48%) 0%,
-      hsl(var(--accent-cyan)) 100%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* High Contrast Mode */
-  @media (prefers-contrast: high) {
-    .gradient-text,
-    .gradient-text-warm,
-    .gradient-text-hero {
-      -webkit-text-fill-color: hsl(var(--accent-blue)) !important;
-    }
-  }
-
   /*
   =============================================================================
   INTERACTIVE UI CLASSES
   =============================================================================
   */
-
-  .subtle-glow {
-    box-shadow:
-      0 0 20px hsl(var(--accent-blue) / 0.25),
-      0 0 40px hsl(var(--accent-blue) / 0.15),
-      0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .hover-subtle-glow:hover {
-    box-shadow:
-      0 0 30px hsl(var(--accent-blue) / 0.4),
-      0 0 60px hsl(var(--accent-blue) / 0.2),
-      0 8px 24px rgba(0, 0, 0, 0.15),
-      0 0 0 1px hsl(var(--accent-blue) / 0.3) inset;
-    transform: translateY(-4px) scale(1.02);
-    transition: all 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .clean-gradient {
-    background: linear-gradient(135deg, hsl(174 72% 34%) 0%, hsl(174 72% 44%) 50%, hsl(var(--accent-cyan)) 100%);
-    background-size: 200% 200%;
-    animation: gradient-shift 8s ease-in-out infinite;
-  }
-
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  .executive-gradient {
-    background: linear-gradient(135deg, hsl(174 72% 32%), hsl(var(--accent-blue)), hsl(var(--accent-cyan)));
-    background-size: 200% 200%;
-    animation: gradient-shift 8s ease infinite;
-    position: relative;
-  }
-
-  .executive-gradient::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  .professional-shadow {
-    box-shadow:
-      0 4px 20px hsl(var(--primary-dark) / 0.2),
-      0 8px 40px hsl(var(--accent-blue) / 0.15),
-      0 2px 10px rgba(0, 0, 0, 0.1),
-      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-    transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .professional-shadow:hover {
-    box-shadow:
-      0 8px 32px hsl(var(--primary-dark) / 0.3),
-      0 16px 64px hsl(var(--accent-blue) / 0.2),
-      0 4px 16px rgba(0, 0, 0, 0.15),
-      0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-  }
-
-  .hover-scale {
-    transition: all 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .hover-scale:hover {
-    transform: scale(1.04);
-  }
-
-  .hover-scale:active {
-    transform: scale(0.96);
-  }
 
   /* Gentle float — used sparingly for ambient background depth only, never on headline text */
   @keyframes gentle-float {
@@ -398,30 +339,6 @@ across the codebase; their underlying VALUES are now teal/copper.
     animation: subtle-pulse 3s ease-in-out infinite;
   }
 
-  /* Ripple expansion animation on user clicks */
-  @keyframes ripple {
-    0% { transform: scale(0); opacity: 1; }
-    100% { transform: scale(4); opacity: 0; }
-  }
-
-  .ripple-effect {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .ripple-effect:active::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 25px;
-    height: 25px;
-    background: hsl(var(--primary-light) / 0.45);
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    animation: ripple 600ms ease-out;
-  }
-
   /* Skeleton Loading State Shimmer */
   @keyframes skeleton-shimmer {
     0% { background-position: -1000px 0; }
@@ -432,23 +349,6 @@ across the codebase; their underlying VALUES are now teal/copper.
     background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--background)) 50%, hsl(var(--muted)) 75%);
     background-size: 1000px 100%;
     animation: skeleton-shimmer 2s ease-in-out infinite;
-  }
-
-  /* Fade-in-up — list/grid entrance (Projects grid) */
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
   }
 
   /* Slide up — ChatBot panel open. Confident arrival, no overshoot. */
@@ -467,64 +367,6 @@ across the codebase; their underlying VALUES are now teal/copper.
     animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Fade in — simple opacity-only entrance */
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* Zoom in — gallery modal open */
-  @keyframes zoom-in {
-    from {
-      opacity: 0;
-      transform: scale(0.94);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .animate-zoom-in {
-    animation: zoom-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* Shimmer effect for image loading */
-  @keyframes shimmer-img {
-    0% { background-position: -1000px 0; }
-    100% { background-position: 1000px 0; }
-  }
-
-  .animate-shimmer {
-    animation: shimmer-img 2s infinite linear;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--muted)) 0%,
-      hsl(var(--background)) 50%,
-      hsl(var(--muted)) 100%
-    );
-    background-size: 1000px 100%;
-  }
-
-  /* Soft shadow elevation */
-  .elevation-soft {
-    box-shadow:
-      0 2px 8px rgba(0, 0, 0, 0.05),
-      0 8px 24px rgba(0, 0, 0, 0.08);
-    transition: box-shadow 300ms ease;
-  }
-
-  .elevation-soft:hover {
-    box-shadow:
-      0 4px 16px rgba(0, 0, 0, 0.08),
-      0 16px 48px rgba(0, 0, 0, 0.12),
-      0 0 0 1px hsl(var(--accent-blue) / 0.1);
-  }
-
   /* Accessibility */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -538,9 +380,9 @@ across the codebase; their underlying VALUES are now teal/copper.
 
   /* Focus visible improvements */
   *:focus-visible {
-    outline: 2px solid hsl(var(--accent-blue));
+    outline: 2px solid hsl(var(--accent-cyan));
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 12px;
   }
 
   /* Print styles */

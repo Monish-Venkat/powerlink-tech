@@ -22,6 +22,7 @@ export default {
 				'primary-dark': 'hsl(var(--primary-dark) / <alpha-value>)',
 				'primary-light': 'hsl(var(--primary-light) / <alpha-value>)',
 				'accent-blue': 'hsl(var(--accent-blue) / <alpha-value>)',
+				'accent-cyan': 'hsl(var(--accent-cyan) / <alpha-value>)',
 				'accent-amber': 'hsl(var(--accent-amber) / <alpha-value>)',
 				'primary-black': 'hsl(var(--primary-black) / <alpha-value>)',
 				border: 'hsl(var(--border))',

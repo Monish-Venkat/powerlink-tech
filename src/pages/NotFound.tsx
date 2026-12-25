@@ -59,14 +59,14 @@ const NotFound = () => {
             The page you're looking for seems to have lost power. Don't worry, our UPS systems are on standby!
           </p>
           
-          <div className="text-sm text-primary-light/50 mb-6 px-4 py-2 bg-white/5 rounded-lg">
+          <div className="text-sm text-primary-light/60 mb-6 px-4 py-2 bg-white/5 rounded-lg">
             <code className="font-mono">Route: {location.pathname}</code>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="executive-gradient text-primary-light hover-scale font-semibold px-6 py-3 rounded-xl professional-shadow group"
+              className="group rounded-full bg-primary-light px-6 py-3 font-semibold text-primary-dark transition-transform duration-300 ease-confident hover:scale-[1.03] active:scale-95"
               onClick={() => navigate('/')}
             >
               <Home className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
@@ -75,7 +75,7 @@ const NotFound = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-accent-blue text-accent-blue hover:bg-accent-blue hover:text-primary-light px-6 py-3 rounded-xl hover-scale font-semibold"
+              className="rounded-full border border-primary-light/25 bg-transparent px-6 py-3 font-semibold text-primary-light transition-colors duration-300 hover:border-accent-cyan hover:bg-accent-cyan/10 hover:text-accent-cyan"
               onClick={() => navigate(-1)}
             >
               <ArrowLeft className="w-5 h-5 mr-2" />
@@ -87,9 +87,10 @@ const NotFound = () => {
         {/* Quick Links */}
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {[
-            { label: 'Products', href: '/#products' },
-            { label: 'About Us', href: '/about' },
-            { label: 'Projects', href: '/projects' },
+            { label: 'What we fit', href: '/#products' },
+            { label: 'Our story', href: '/#story' },
+            { label: 'Our work', href: '/#projects' },
+            { label: 'Contact', href: '/#contact' },
           ].map((link, i) => (
             <a
               key={i}
